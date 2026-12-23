@@ -15,6 +15,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Check out JUCE 8.0.8
+        run: git clone --depth 1 --branch 8.0.8 https://github.com/juce-framework/JUCE.git OTS-Saturation/JUCE
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
