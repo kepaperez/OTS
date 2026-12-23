@@ -1,0 +1,74 @@
+name: Release Windows VST3
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+          cache-dependency-path: OTS-Saturation/ui/package-lock.json
+
+      - name: Install plugin UI dependencies
+        working-directory: OTS-Saturation/ui
+        run: npm ci
+
+      - name: Build plugin UI
+        working-directory: OTS-Saturation/ui
+        run: npm run build
+
+      - name: Install WebView2 SDK
+        shell: pwsh
+        run: |
+          $packageRoot = Join-Path $env:RUNNER_TEMP "nuget"
+          $packageDirectory = Join-Path $packageRoot "Microsoft.Web.WebView2.1.0.1901.177"
+          $packageFile = Join-Path $env:RUNNER_TEMP "Microsoft.Web.WebView2.1.0.1901.177.nupkg"
+          New-Item -ItemType Directory -Path $packageRoot -Force | Out-Null
+          New-Item -ItemType Directory -Path $packageDirectory -Force | Out-Null
+          Invoke-WebRequest `
+            -Uri "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.1901.177" `
+            -OutFile $packageFile
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [System.IO.Compression.ZipFile]::ExtractToDirectory($packageFile, $packageDirectory)
+
+      - name: Configure plugin
+        working-directory: OTS-Saturation
+        env:
+          WEBVIEW2_PACKAGE_LOCATION: ${{ runner.temp }}\nuget
+        run: cmake -S . -B build -A x64 "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=$env:WEBVIEW2_PACKAGE_LOCATION"
+
+      - name: Build VST3
+        working-directory: OTS-Saturation
+        run: cmake --build build --config Release --target OneKnob_VST3
+
+      - name: Package VST3 bundle
+        shell: pwsh
+        run: |
+          $pluginBundle = Join-Path $env:GITHUB_WORKSPACE "OTS-Saturation\build\OneKnob_artefacts\Release\VST3\OTS-Saturation.vst3"
+          if (-not (Test-Path -LiteralPath $pluginBundle -PathType Container)) {
+            throw "Expected VST3 bundle was not produced: $pluginBundle"
+          }
+
+          $stagingDirectory = Join-Path $env:RUNNER_TEMP "plugin-package"
+          $archive = Join-Path $env:RUNNER_TEMP "OTS-Saturation-windows-x64.zip"
+          New-Item -ItemType Directory -Path $stagingDirectory -Force | Out-Null
+          Copy-Item -LiteralPath $pluginBundle -Destination $stagingDirectory -Recurse
+          Compress-Archive -Path (Join-Path $stagingDirectory "*") -DestinationPath $archive
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" "$env:RUNNER_TEMP\OTS-Saturation-windows-x64.zip" --title "OTS-Saturation $env:GITHUB_REF_NAME" --generate-notes --verify-tag

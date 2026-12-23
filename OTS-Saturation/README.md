@@ -25,3 +25,13 @@ to `C:\Program Files\Common Files\VST3` (Mac: `~/Library/Audio/Plug-Ins/VST3`).
 
 In FL Studio: Options > Manage plugins > Find installed plugins,
 then add it to a mixer insert slot.
+
+## Releases
+
+Push a version tag such as `v0.1.0` to build the Windows x64 VST3 and publish it
+as a GitHub Release:
+
+    git tag v0.1.0
+    git push origin v0.1.0
+
+The website's download button points to the latest release asset.
