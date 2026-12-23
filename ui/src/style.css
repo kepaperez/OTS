@@ -1,0 +1,189 @@
+:root {
+  --mist: #f0f3ee;
+  --stone: #dde1d8;
+  --moss: #5d7150;
+  --river: #4d6c75;
+  --lichen: #c8b654;
+  --bark: #283029;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--bark);
+  font: 600 16px/1.6 "Manrope", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+
+main {
+  height: 100vh;
+  min-height: 480px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #e4e7df var(--grain);
+  border: 1px solid #7c8476;
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 5px #d5d9cf, inset 0 0 0 6px #9aa193;
+}
+
+h1 {
+  margin: 0;
+  font: 800 20px/1 "Sora", "Segoe UI", sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+header {
+  width: 272px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.brand {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand button { min-width: 76px; }
+
+.levels {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(12px);
+}
+
+.level {
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial {
+  width: 46px;
+  height: 46px;
+  position: relative;
+  border-radius: 50%;
+  border: 1.5px solid #7c8476;
+  background: #e9ece5 var(--grain);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -5px 8px #28302926;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.dial::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 5px;
+  width: 6px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bark);
+}
+
+.dial:focus-visible,
+.knob:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 4px;
+}
+
+.drive-ctl {
+  position: relative;
+  height: 198px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.knob {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  border: 1.5px solid #7c8476;
+  border-radius: 50%;
+  background: #e9ece5 var(--grain);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -5px 8px #28302926, 0 0 0 1px #fff;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(var(--bark), var(--bark)) 50% 9% / 3px 24% no-repeat;
+}
+
+output {
+  height: 30px;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.lcd {
+  width: 272px;
+  height: 42px;
+  margin: 0;
+  padding: 7px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 3px solid #727a6c;
+  border-radius: 3px;
+  background: #c9d3bd var(--grain);
+  box-shadow: inset 0 3px 6px #28302966, 0 1px 0 #fff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.types {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  min-width: 76px;
+  padding: 6px 10px;
+  border: 2px solid #6f776a;
+  border-radius: 4px;
+  background: #e4e7df var(--grain);
+  color: var(--bark);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 3px #2830292e, 0 0 0 3px #cdd2c7;
+  font: 800 13px "Manrope", "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--bark);
+  box-shadow: inset 0 1px 0 #fff8, inset 0 -3px 3px #2830292e, 0 0 0 3px #cdd2c7;
+}
+
+button:active,
+button[aria-pressed="true"] {
+  background: var(--bark);
+  border-color: var(--bark);
+  color: var(--mist);
+  box-shadow: inset 0 3px 5px #0007, 0 0 0 3px #cdd2c7;
+}
+

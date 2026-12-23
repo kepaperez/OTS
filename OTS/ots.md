@@ -1,0 +1,1 @@
+significa «ruido» o «sonido», pero en euskera estándar se escribe con h inicial (hots). Como la h es muda en la mayoría de los dialectos (sobre todo en Hegoalde), suena igual que ots, y en textos antiguos o dialectales a veces aparecía escrita sin h.

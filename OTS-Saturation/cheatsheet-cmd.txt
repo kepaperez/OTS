@@ -1,0 +1,5 @@
+npm run build  
+cmake --build build --config Release  
+cmake -B build        
+
+Copy-Item -Recurse -Force "C:\Users\kepap\Escritorio\DEV\saturation-plugin\build\OneKnob_artefacts\Release\VST3\OTS-Saturation.vst3" "C:\Program Files\Common Files\VST3\"
