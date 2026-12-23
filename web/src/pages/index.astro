@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent audio software</p>
+        <h1>Tools for shaping sound.</h1>
+        <p class="intro">
+          OTS builds focused audio plugins with tactile controls, natural textures, and an
+          uncompromisingly direct workflow.
+        </p>
+        <a class="button" href="#plugins">Explore plugins</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="ring ring-one"></span>
+        <span class="ring ring-two"></span>
+        <span class="ring ring-three"></span>
+      </div>
+    </section>
+
+    <section id="plugins" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Plugin collection</p>
+        <h2>Made for a clear purpose.</h2>
+      </div>
+
+      <article class="plugin-card">
+        <div class="plugin-panel" aria-label="OTS-Saturation preview">
+          <div class="panel-brand">
+            <span>OTS</span>
+            <span class="status-light">on</span>
+          </div>
+          <div class="knob" aria-hidden="true"><span></span></div>
+          <p>Drive</p>
+        </div>
+        <div class="plugin-copy">
+          <p class="eyebrow">Saturation</p>
+          <h3>OTS-Saturation</h3>
+          <p>
+            Three saturation characters in one focused interface: clean, crunchy, and distorted.
+            Shape the input, dial in the drive, and control the output.
+          </p>
+          <ul>
+            <li>One-knob drive control</li>
+            <li>Three saturation modes</li>
+            <li>Input and output gain</li>
+            <li>VST3 and standalone formats</li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="https://github.com/kepaperez/OTS/blob/main/OTS-Saturation/README.md">
+              Build the plugin
+            </a>
+            <a class="text-link" href="https://github.com/kepaperez/OTS/tree/main/OTS-Saturation">
+              View source
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="section about">
+      <div>
+        <p class="eyebrow">The name</p>
+        <h2>Noise. Sound. OTS.</h2>
+      </div>
+      <p>
+        OTS means "noise" or "sound" in a dialectal or older form of Euskera. In standard Euskera
+        it is written with an initial <em>h</em> as <strong>hots</strong>. Because <em>h</em> is
+        silent in many dialects, especially in Hegoalde, <em>ots</em> and <em>hots</em> sound the
+        same.
+      </p>
+    </section>
+  </main>
+</BaseLayout>

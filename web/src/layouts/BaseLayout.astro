@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "OTS - Audio Plugins",
+  description = "OTS creates characterful audio plugins inspired by sound, texture, and Euskera language.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="OTS home">OTS</a>
+      <nav aria-label="Main navigation">
+        <a href="#plugins">Plugins</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/kepaperez/OTS">GitHub</a>
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      <a class="brand" href="#top">OTS</a>
+      <p>Audio plugins from Euskera to everywhere.</p>
+    </footer>
+  </body>
+</html>
